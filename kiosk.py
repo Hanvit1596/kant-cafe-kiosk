@@ -28,13 +28,13 @@ while True:
         if menu["id"] == choice:
             selected = menu["id"]
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
-    if len(menus) < selected:
+    if 0 > selected:
         print("없는 메뉴입니다. 다시 선택해주세요.")
         continue
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
-    number = int(input("수량을 입력하세요: "))
-    if number < 1:
+    n = int(input("수량을 입력하세요: "))
+    if n < 1:
         print("수량은 1개 이상이어야 합니다.")
         continue
     # TODO 5. 수량을 입력받으세요.
@@ -42,11 +42,21 @@ while True:
     #         메뉴 번호 입력으로 돌아가세요.
     a=menus[selected-1]["name"]
     b=menus[selected-1]["price"]
-    cart.append({"name":a, "price":b, "count":number})
+    cart.append({"name":a, "value":b, "count":n})
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
 
-    break  # TODO 1~6을 모두 완성한 뒤 이 줄을 지우세요. (무한 루프 방지용)
+      # TODO 1~6을 모두 완성한 뒤 이 줄을 지우세요. (무한 루프 방지용)
+if cart == []:
+    print("주문 내역이 없습니다.")
+c = 0
+print("=== 영수증 ===")
+for car in cart:
+    print(f"{car['name']} x {car['count']} = {car['value']*car['count']}원")
+    c += car["value"] * car["count"]
+print("합계: ",end="")
+print(c, end="")
+print("원")
 
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
