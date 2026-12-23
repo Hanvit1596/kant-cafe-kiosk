@@ -55,7 +55,7 @@ print("=== 영수증 ===")
 for car in cart:
     print(f"{car['name']} x {car['count']} = {car['value']*car['count']}원")
     c += car["value"] * car["count"]
-print("합계: ",c"원")
+print("합계: ",c,"원")
 
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
