@@ -23,20 +23,12 @@ while True:
     if choice == 0:
         break
     # TODO 2. choice가 0이면 반복문을 종료하세요.
+    selected = None
     for menu in menus:
-        if choice == 1:
-            x = 1
-        elif choice == 2:
-            x = 2
-        elif choice == 3:
-            x = 3
-        elif choice == 4:
-            x = 4
-        else:
-            x = choice
+        if menu["id"] == choice:
+            selected = menu["id"]
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
-    selected = x
-    if x > 0 and x > 5:
+    if len(menus) < selected:
         print("없는 메뉴입니다. 다시 선택해주세요.")
         continue
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
@@ -48,7 +40,9 @@ while True:
     # TODO 5. 수량을 입력받으세요.
     #         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요.
-
+    a=menus[selected-1]["name"]
+    b=menus[selected-1]["price"]
+    cart.append({"name":a, "price":b, "count":number})
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
 
